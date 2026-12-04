@@ -1,8 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+    try {
+      if (localStorage.getItem('blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+    <link rel="canonical" href="https://blog.junyu33.me/en/2025/07/06/4th_anni/">
+  
 
   
     
@@ -20,6 +29,9 @@
 
   
 <link rel="stylesheet" href="/css/style.css">
+
+  
+<link rel="stylesheet" href="/css/theme.css">
 
 
   <title>Fifty-five — Blog 4th anniversary / Talk about the education of last 15 years | 现充|junyu33</title>
@@ -203,6 +215,26 @@
 
 
   </div>
+
+  
+  <button id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>
+    </svg>
+  </button>
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeRoot = document.documentElement;
+    const syncThemeToggle = () => themeToggle.setAttribute('aria-pressed', String(themeRoot.dataset.theme === 'dark'));
+    themeToggle.addEventListener('click', () => {
+      themeRoot.dataset.theme = themeRoot.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('blog-theme', themeRoot.dataset.theme); } catch {}
+      syncThemeToggle();
+    });
+    syncThemeToggle();
+    themeToggle.hidden = false;
+  </script>
 
   <script>
   document.addEventListener('DOMContentLoaded', function () {

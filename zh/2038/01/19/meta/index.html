@@ -1,8 +1,17 @@
 <!DOCTYPE html>
 <html lang="zh">
 <head>
+  <script>
+    try {
+      if (localStorage.getItem('blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+    <link rel="canonical" href="https://blog.junyu33.me/zh/2038/01/19/meta/">
+  
 
   
     
@@ -20,6 +29,9 @@
 
   
 <link rel="stylesheet" href="/css/style.css">
+
+  
+<link rel="stylesheet" href="/css/theme.css">
 
 
   <title>（置顶）博客元信息一览 | 现充|junyu33</title>
@@ -90,6 +102,7 @@
 <li>2026/05/03: 为大陆访客添加<a target="_blank" rel="noopener" href="https://blog-cn.junyu33.me">镜像站</a>。</li>
 <li>2026/07/08: 2021 年及以后文章的英文标题统一使用 sentence case，修复中英文标题及摘要术语大小写与格式问题，但正文保留当时写作风格。</li>
 <li>2026/10/31: 第一次死链盘点。1189 个链接失效 45，修复了 32，遗留 13；668 个图片链接失效 5，已全部修复，但其中三张 P5389 题解截图按照当时风格重新绘制。</li>
+<li>2026/11/27: 重新添加了暗色主题与明暗切换按钮。</li>
 </ul>
 <p>RSS 地址:</p>
 <ul>
@@ -120,6 +133,26 @@
 
 
   </div>
+
+  
+  <button id="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" hidden>
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>
+    </svg>
+  </button>
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeRoot = document.documentElement;
+    const syncThemeToggle = () => themeToggle.setAttribute('aria-pressed', String(themeRoot.dataset.theme === 'dark'));
+    themeToggle.addEventListener('click', () => {
+      themeRoot.dataset.theme = themeRoot.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('blog-theme', themeRoot.dataset.theme); } catch {}
+      syncThemeToggle();
+    });
+    syncThemeToggle();
+    themeToggle.hidden = false;
+  </script>
 
   <script>
   document.addEventListener('DOMContentLoaded', function () {

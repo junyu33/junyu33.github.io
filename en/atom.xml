@@ -3,14 +3,25 @@
   <title>My Blog (en)</title>
   <link href="https://blog.junyu33.me/en/atom.xml" rel="self"/>
   <link href="https://blog.junyu33.me/"/>
-  <updated>2026-11-18T08:06:48.000Z</updated>
+  <updated>2026-12-04T06:30:00.000Z</updated>
   <id>https://blog.junyu33.me/</id>
   <entry>
     <title>(sticky) meta information</title>
     <link href="https://blog.junyu33.me/en/2038/01/19/meta/"/>
     <id>https://blog.junyu33.me/en/2038/01/19/meta/</id>
-    <updated>2026-10-31T15:45:00.000Z</updated>
+    <updated>2026-12-04T07:30:00.000Z</updated>
     <summary type="html"><![CDATA[<p>Lists some meta information related to the blog itself for easy reference.</p>]]></summary>
+  </entry>
+  <entry>
+    <title>What is the radius of the smallest ball that can contain three unit cubes?</title>
+    <link href="https://blog.junyu33.me/en/2026/12/04/cubes/"/>
+    <id>https://blog.junyu33.me/en/2026/12/04/cubes/</id>
+    <updated>2026-12-04T06:30:00.000Z</updated>
+    <summary type="html"><![CDATA[<p>In 2018, I wrote a <a href="https://blog.junyu33.me/zh/2026/06/12/%E7%AC%AC%E4%B8%89%E5%B1%8A/">math exam</a> and left this as a bonus problem.</p>
+<blockquote>
+<p>Arrange three unit cubes so that their interiors do not overlap. They may float freely in space. What is the smallest radius of a ball that can contain all three?</p>
+</blockquote>
+<p>Back then, I suspected the optimal arrangement was T-shaped, but I couldn't prove it. Eight years later, GPT-6.2 Astra finally confirmed it.</p>]]></summary>
   </entry>
   <entry>
     <title>Sixty-five — Reconciliation</title>
@@ -247,13 +258,5 @@ uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdca
     <summary type="html"><![CDATA[<p>Because my under-18-year-old nephew was playing TikTok videos out loud too noisily and was addicted to online games, I decided to take some measures within my capabilities.</p>
 <p>For example, I attempted to edit the firewall settings of the telecom router to block access to the domain names associated with the games.</p>
 <p>I'll document the exploration process here, with the correct solution provided in the last section.</p>]]></summary>
-  </entry>
-  <entry>
-    <title>Fifty-five — Blog 4th anniversary / Talk about the education of last 15 years</title>
-    <link href="https://blog.junyu33.me/en/2025/07/06/4th_anni/"/>
-    <id>https://blog.junyu33.me/en/2025/07/06/4th_anni/</id>
-    <updated>2025-07-06T15:30:00.000Z</updated>
-    <summary type="html"><![CDATA[<p>My blog turns four this year, and this year also marks my graduation from undergraduate studies. Therefore, the theme of this anniversary is to reflect on the domestic education that has accompanied me for the past fifteen years.</p>
-<p>This is a heavy topic, but I don't intend to delve into lengthy discussions. Instead, I've chosen a lighter approach: by evaluating the teachers I've encountered from elementary school to university, I hope to sketch a rough outline of education from my perspective.</p>]]></summary>
   </entry>
 </feed>

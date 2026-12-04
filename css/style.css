@@ -272,15 +272,6 @@ body {
 .lang-pill .lang-label { opacity: .85; }
 .lang-pill.is-active .lang-label { opacity: 1; }
 
-/* 深色模式优化 */
-@media (prefers-color-scheme: dark) {
-  .lang-pill {
-    border-color: rgba(255,255,255,.16);
-    background: rgba(255,255,255,.06);
-    box-shadow: 0 1px 2px rgba(0,0,0,.3);
-  }
-  .lang-pill:hover { background: rgba(255,255,255,.09); }
-}
 
 /* === 统一中英文代码块字体 === */
 .main code,

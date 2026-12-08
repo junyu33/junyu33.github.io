@@ -400,3 +400,6 @@ body {
 	}
 }
 
+.post-excerpt img[width][height] {
+  height: auto;
+}

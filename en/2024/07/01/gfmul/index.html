@@ -8,6 +8,10 @@
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+    <meta name="description" content="&#x2F;* multiplication in galois field with reduction *&#x2F; #ifdef __x86_64__ __attribute__((target(&quot;sse2,pclmul&quot;))) #endif inline void gfmul (__m128i a, __m128i b, __m128i *res)&#123; __m128i tmp3, tmp6, tmp7, tmp8, tmp9, tmp10, tmp11, tmp12; __m128i XMMMASK &#x3D; _mm_setr_epi32(0xffffffff, 0x0, 0x0, 0x0); mul128(a, b, &amp;tmp3, &amp;tmp6); tmp7 &#x3D; _mm_srli_epi32(tmp6, 31); tmp8 &#x3D; _mm_srli_epi32(tmp6, 30); tmp9 &#x3D; _mm_srli_epi32(tmp6, 25); tmp7 &#x3D; _mm_xor_si128(tmp7, tmp8); tmp7 &#x3D; _mm_xor_si128(tmp7, tmp9); tmp8 &#x3D; _mm_shuffle_epi32(tmp7, 147); tmp7 &#x3D; _mm_and_si128(XMMMASK, tmp8); tmp8 &#x3D; _mm_andnot_si128(XMMMASK, tmp8); tmp3 &#x3D; _mm_xor_si128(tmp3, tmp8); tmp6 &#x3D; _mm_xor_si128(tmp6, tmp7); tmp10 &#x3D; _mm_slli_epi32(tmp6, 1); tmp3 &#x3D; _mm_xor_si128(tmp3, tmp10); tmp11 &#x3D; _mm_slli_epi32(tmp6, 2); tmp3 &#x3D; _mm_xor_si128(tmp3, tmp11); tmp12 &#x3D; _mm_slli_epi32(tmp6, 7); tmp3 &#x3D; _mm_xor_si128(tmp3, tmp12); *res &#x3D; _mm_xor_si128(tmp3, tmp6); &#125;">
+  
 
   
     <link rel="canonical" href="https://blog.junyu33.me/en/2024/07/01/gfmul/">

@@ -8,6 +8,10 @@
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+    <meta name="description" content="Background Notation: 记安全参数为 λ, 秘密共享的整数长度为 l-bit. MPC 方面，假设我们拥有以下基础知识： 可以使用基于公钥密码等方式实现 1-out-of-k OTl，单次通信量 2λ+kl，使用 IKNP 可以做到 λ+kl。 基于 2-party 的加法 secret sharing 的加法与标量乘几乎免费（无通信开销）。 可以使用 beaver triple 实现 2-party 的安全乘法操作。一次安全乘法，总通信量为 2l。 在浮点数储存方面，我们使用 IEEE 754 Float32（单精度标准）： (−1)S×(1.M)×2E−bias 符号位 S 1位、指数为 E 8 位、尾数 M 为 23 位、bias&#x3D;127 四舍六入五成双（round-to-nearest-ties-to-even）">
+  
 
   
     <link rel="canonical" href="https://blog.junyu33.me/zh/2026/01/30/secfloat/">

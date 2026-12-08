@@ -8,6 +8,10 @@
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+    <meta name="description" content="事情要从这段代码说起： &#x2F;&#x2F; gcc test.c -o test -fwrapv int64_t multimod_fast(int64_t a, int64_t b, int64_t m) &#123; int64_t t &#x3D; (a * b - (int64_t)((double)a * b &#x2F; m) * m) % m; return t &lt; 0 ? t + m : t; &#125; 昨天晚上，有人给我发了这段据说可以替代快速乘的代码，让我解释这段代码的正确性。这段代码可以把时间复杂度从O(log⁡(n))降到O(1)。显然，我们都知道int64_t与double之间的强制转换会丢失精度，因此我对这段代码的正确性产生了怀疑。">
+  
 
   
     <link rel="canonical" href="https://blog.junyu33.me/zh/2024/03/20/multimod/">

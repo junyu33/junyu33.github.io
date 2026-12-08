@@ -8,6 +8,10 @@
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+    <meta name="description" content="Background Since I previously left my contact information on relevant forums while setting up a jump server environment for a Risc-V development board, someone reached out to me today. They believed that the Ubuntu image was running on the big core (1.6 GHz) of the CanMV-K230, whereas I had previously emphasized it was on the small core (800 MHz), and they wanted me to take a look. First, lscpu and cat &#x2F;proc&#x2F;cpuinfo are definitely not usable. Also, &#x2F;sys&#x2F;bus&#x2F;cpu&#x2F;devices&#x2F;cpu0&#x2F;cpufreq&#x2F; does not exist, so the only option was to try writing code manually to measure the CPU frequency.">
+  
 
   
     <link rel="canonical" href="https://blog.junyu33.me/en/2024/12/06/rv-clock/">

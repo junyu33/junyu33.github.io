@@ -8,6 +8,10 @@
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+    <meta name="description" content="This story starts with this piece of code: &#x2F;&#x2F; gcc test.c -o test -fwrapv int64_t multimod_fast(int64_t a, int64_t b, int64_t m) &#123; int64_t t &#x3D; (a * b - (int64_t)((double)a * b &#x2F; m) * m) % m; return t &lt; 0 ? t + m : t; &#125; Last night, someone sent me this code, claiming it could serve as a replacement for fast multiplication, and asked me to explain its correctness. This code supposedly reduces the time complexity from O(log⁡(n)) to O(1). Obviously, we all know that casting between int64_t and double can lead to loss of precision, so I became skeptical about the correctness of this code.">
+  
 
   
     <link rel="canonical" href="https://blog.junyu33.me/en/2024/03/20/multimod/">

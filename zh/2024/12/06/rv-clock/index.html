@@ -8,6 +8,10 @@
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+    <meta name="description" content="之前长文章写起来有些累，现在写一篇短的。 background 由于我之前在给 RISC-V 开发板配跳板机环境时，在相关论坛上留下了自己的联系方式。于是今天有人找到我，他认为 Ubuntu 镜像是在 CanMV-K230 的大核（1.6 GHz）中，而我之前强调是在小核（800 MHz），想让我看一看。 首先 lscpu，cat &#x2F;proc&#x2F;cpuinfo 肯定是用不了的。同时 &#x2F;sys&#x2F;bus&#x2F;cpu&#x2F;devices&#x2F;cpu0&#x2F;cpufreq&#x2F; 也不存在，因此只能尝试手写代码衡量 CPU 频率。">
+  
 
   
     <link rel="canonical" href="https://blog.junyu33.me/zh/2024/12/06/rv-clock/">

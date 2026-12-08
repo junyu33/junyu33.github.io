@@ -8,6 +8,10 @@
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+    <meta name="description" content="float Q_rsqrt( float number ) &#123; long i; float x2, y; const float threehalfs &#x3D; 1.5F; x2 &#x3D; number * 0.5F; y &#x3D; number; i &#x3D; * ( long * ) &y; &#x2F;&#x2F; evil floating point bit level hacking i &#x3D; 0x5f3759df - ( i &gt;&gt; 1 ); &#x2F;&#x2F; what the fuck? y &#x3D; * ( float * ) &i; y &#x3D; y * ( threehalfs - ( x2 * y * y ) ); &#x2F;&#x2F; 1st iteration &#x2F;&#x2F; y &#x3D; y * ( threehalfs - ( x2 * y * y ) ); &#x2F;&#x2F; 2nd iteration, this can be removed return y; &#125; So what the fuck?">
+  
 
   
     <link rel="canonical" href="https://blog.junyu33.me/zh/2026/10/15/FISR/">

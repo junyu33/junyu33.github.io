@@ -35,9 +35,21 @@ html[data-theme="dark"] {
 }
 #theme-toggle:focus-visible { outline: 2px solid var(--theme-link, #0969da); outline-offset: 2px; }
 
+/* Preserve the light syntax palette while meeting text contrast on code panels. */
+html:not([data-theme="dark"]) .hljs :is(.hljs-doctag, .hljs-keyword, .hljs-template-tag,
+  .hljs-template-variable, .hljs-type, .hljs-variable.language_) { color: #cf3342; }
+html:not([data-theme="dark"]) .hljs :is(.hljs-name, .hljs-quote, .hljs-selector-pseudo,
+  .hljs-selector-tag, .hljs-addition) { color: #207f37; }
+html:not([data-theme="dark"]) .hljs :is(.hljs-built_in, .hljs-symbol) { color: #ba4e08; }
+html:not([data-theme="dark"]) .head-nav a:hover { color: #6e6e6e; }
+html:not([data-theme="dark"]) .page-nav span:not(.current) { color: #767676; }
+
+.main .lang-pill .lang-label { opacity: 1; }
+.main .lang-pill.is-active { color: #0d1117; }
+
 [data-theme="dark"] :is(.main, .main .post-title a, .main a.post-title, .main .archive li > a,
   .main .post a:not(.lang-pill), .main .post-excerpt a) { color: var(--theme-text); }
-[data-theme="dark"] :is(.main a, .main .post a:not(.lang-pill):hover) { color: var(--theme-link); }
+[data-theme="dark"] :is(.main a:not(.lang-pill.is-active), .main .post a:not(.lang-pill):hover) { color: var(--theme-link); }
 [data-theme="dark"] :is(.main h6, .main blockquote, .post-date) { color: var(--theme-muted); }
 [data-theme="dark"] :is(.main h1, .main h2, .main th, .main td, .main blockquote) { border-color: var(--theme-border); }
 [data-theme="dark"] .main hr { background: var(--theme-border); }
@@ -63,3 +75,7 @@ html[data-theme="dark"] {
 [data-theme="dark"] .page-nav :is(a, span) { background: var(--theme-panel); border-color: var(--theme-border); color: var(--theme-link); }
 [data-theme="dark"] .page-nav .current { background: var(--theme-link); color: var(--theme-bg); }
 [data-theme="dark"] .main .btn { color: var(--theme-muted) !important; border-color: var(--theme-border); }
+
+[data-theme="dark"] .main .hbe-input-default .hbe-input-label-default .hbe-input-label-content-default {
+  color: var(--theme-muted);
+}

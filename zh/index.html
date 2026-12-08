@@ -4722,7 +4722,14 @@ int64_t multimod_fast(int64_t a, int64_t b, int64_t m) &#123;
   <script>
   document.addEventListener('DOMContentLoaded', function () {
     if (window.hljs) {
-      hljs.highlightAll();
+      document.querySelectorAll('pre code').forEach(code => {
+        const classes = `${code.className} ${code.parentElement.className}`;
+        const language = classes.match(/\blang(?:uage)?-([\w-]+)\b/i)?.[1];
+        const supported = language
+          ? hljs.getLanguage(language)
+          : classes.split(/\s+/).some(name => hljs.getLanguage(name));
+        if (supported) hljs.highlightElement(code);
+      });
     }
 
     var a = document.getElementById('mirror-switch');

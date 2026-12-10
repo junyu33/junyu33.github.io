@@ -1123,6 +1123,7 @@
   <url>
     <loc>https://blog-cn.junyu33.me/en/2021/11/17/clannad/</loc>
     <lastmod>2021-11-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://blog-cn.junyu33.me/zh/2021/11/17/clannad/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://blog-cn.junyu33.me/en/2021/11/17/clannad/" />
   </url>
   <url>
@@ -1182,6 +1183,7 @@
   <url>
     <loc>https://blog-cn.junyu33.me/en/2024/11/15/danboneh/</loc>
     <lastmod>2024-11-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://blog-cn.junyu33.me/zh/2024/11/15/danboneh/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://blog-cn.junyu33.me/en/2024/11/15/danboneh/" />
   </url>
   <url>
@@ -1528,6 +1530,7 @@
   <url>
     <loc>https://blog-cn.junyu33.me/en/2024/04/07/verilog/</loc>
     <lastmod>2024-04-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://blog-cn.junyu33.me/zh/2024/04/07/verilog/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://blog-cn.junyu33.me/en/2024/04/07/verilog/" />
   </url>
   <url>
@@ -1583,5 +1586,23 @@
     <lastmod>2026-09-24</lastmod>
     <xhtml:link rel="alternate" hreflang="zh" href="https://blog-cn.junyu33.me/zh/2026/09/24/xp3/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://blog-cn.junyu33.me/en/2026/09/24/xp3/" />
+  </url>
+  <url>
+    <loc>https://blog-cn.junyu33.me/zh/2021/11/17/clannad/</loc>
+    <lastmod>2021-11-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blog-cn.junyu33.me/en/2021/11/17/clannad/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://blog-cn.junyu33.me/zh/2021/11/17/clannad/" />
+  </url>
+  <url>
+    <loc>https://blog-cn.junyu33.me/zh/2024/11/15/danboneh/</loc>
+    <lastmod>2024-11-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blog-cn.junyu33.me/en/2024/11/15/danboneh/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://blog-cn.junyu33.me/zh/2024/11/15/danboneh/" />
+  </url>
+  <url>
+    <loc>https://blog-cn.junyu33.me/zh/2024/04/07/verilog/</loc>
+    <lastmod>2024-04-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blog-cn.junyu33.me/en/2024/04/07/verilog/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://blog-cn.junyu33.me/zh/2024/04/07/verilog/" />
   </url>
 </urlset>

@@ -1,12 +1,191 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh">
 <head>
+  <script>
+    try {
+      if (localStorage.getItem('blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
   <meta charset="utf-8">
-  <title>Page moved</title>
-  <link rel="canonical" href="https://blog.junyu33.me/en/2024/11/15/danboneh/">
-  <meta http-equiv="refresh" content="0; url=https://blog.junyu33.me/en/2024/11/15/danboneh/">
-</head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+    <meta name="description" content="Notes from Dan Boneh&#39;s online cryptography course.">
+  
+
+  
+    <link rel="canonical" href="https://blog.junyu33.me/zh/2024/11/15/danboneh/">
+  
+
+  
+    
+      <link rel="alternate" hreflang="en" href="https://blog.junyu33.me/en/2024/11/15/danboneh/">
+    
+  
+
+  <link rel="stylesheet" href="/vendor/highlight/github.min.css">
+
+  <!-- RSS / Atom -->
+  
+  <link rel="alternate" type="application/atom+xml" title="RSS" href="/zh/atom.xml">
+
+  <script defer src="/vendor/highlight/highlight.min.js"></script>
+
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+<link rel="stylesheet" href="/css/theme.css">
+
+
+  <title>The missing lecture of your cryptography | 现充|junyu33</title>
+<meta name="generator" content="Hexo 7.3.0"></head>
+
 <body>
-  <a href="https://blog.junyu33.me/en/2024/11/15/danboneh/">Continue to the article</a>
+  <div class="head-nav">
+        <div class="inner">
+                <a href="/">
+                        现充|junyu33
+                </a>
+                <div class="right">
+                        
+                                <a href="/zh">首页</a>
+                                <a href="/zh/archives">归档</a>
+                                
+                                        <a href="/zh/categories">分类</a>
+                                
+                                
+                                        <a href="/zh/tags">标签</a>
+                                
+                                <a href="/">English</a>
+                                <a id="mirror-switch" data-lang="zh" target="_blank" rel="noopener" href="https://blog-cn.junyu33.me/">国内镜像</a>
+                        
+                </div>
+        </div>
+</div>
+
+  <main class="main">
+    <div class="post">
+    
+      <nav class="lang-switch" role="navigation" aria-label="Language switch">
+        
+          <a class="lang-pill"
+             href="/en/2024/11/15/danboneh/"
+             hreflang="en">
+            <span class="lang-label">English</span>
+          </a>
+        
+      </nav>
+    
+
+	<h1>The missing lecture of your cryptography</h1>
+	<p>Notes from Dan Boneh's online cryptography course.</p>
+<span id="more"></span>
+<img src="https://img.junyu33.me/blog/danboneh/crypto-01.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-02.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-03.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-04.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-05.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-06.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-07.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-08.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-09.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-10.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-11.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-12.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-13.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-14.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-15.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-16.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-17.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-18.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-19.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-20.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-21.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-22.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-23.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-24.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-25.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-26.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-27.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-28.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-29.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-30.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-31.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-32.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-33.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-34.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-35.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-36.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-37.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-38.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-39.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-40.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-41.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-42.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-43.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-44.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-45.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-46.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-47.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-48.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-49.png">
+<img src="https://img.junyu33.me/blog/danboneh/crypto-50.png">
+
+</div>
+
+
+  </main>
+
+  
+  <button id="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" hidden>
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>
+    </svg>
+  </button>
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeRoot = document.documentElement;
+    const syncThemeToggle = () => themeToggle.setAttribute('aria-pressed', String(themeRoot.dataset.theme === 'dark'));
+    themeToggle.addEventListener('click', () => {
+      themeRoot.dataset.theme = themeRoot.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('blog-theme', themeRoot.dataset.theme); } catch {}
+      syncThemeToggle();
+    });
+    syncThemeToggle();
+    themeToggle.hidden = false;
+  </script>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.hljs) {
+      document.querySelectorAll('pre code').forEach(code => {
+        const classes = `${code.className} ${code.parentElement.className}`;
+        const language = classes.match(/\blang(?:uage)?-([\w-]+)\b/i)?.[1];
+        const supported = language
+          ? hljs.getLanguage(language)
+          : classes.split(/\s+/).some(name => hljs.getLanguage(name));
+        if (supported) hljs.highlightElement(code);
+      });
+    }
+
+    var a = document.getElementById('mirror-switch');
+    if (!a) return;
+
+    var mainHost = 'blog.junyu33.me';
+    var cnHost = 'blog-cn.junyu33.me';
+    var path = window.location.pathname + window.location.search + window.location.hash;
+    var lang = a.getAttribute('data-lang') || 'zh';
+
+    if (window.location.hostname === cnHost) {
+      a.href = 'https://' + mainHost + path;
+      a.textContent = lang === 'en' ? 'Main Site' : '主站';
+    } else {
+      a.href = 'https://' + cnHost + path;
+      a.textContent = lang === 'en' ? 'CN Mirror' : '国内镜像';
+    }
+  });
+  </script>
 </body>
 </html>

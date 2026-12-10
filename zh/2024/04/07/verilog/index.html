@@ -1,12 +1,174 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh">
 <head>
+  <script>
+    try {
+      if (localStorage.getItem('blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
   <meta charset="utf-8">
-  <title>Page moved</title>
-  <link rel="canonical" href="https://blog.junyu33.me/en/2024/04/07/verilog/">
-  <meta http-equiv="refresh" content="0; url=https://blog.junyu33.me/en/2024/04/07/verilog/">
-</head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+    <meta name="description" content="Backup of talk on 3&#x2F;22&#x2F;2024 from https:&#x2F;&#x2F;ccsgeeks.github.io&#x2F;">
+  
+
+  
+    <link rel="canonical" href="https://blog.junyu33.me/zh/2024/04/07/verilog/">
+  
+
+  
+    
+      <link rel="alternate" hreflang="en" href="https://blog.junyu33.me/en/2024/04/07/verilog/">
+    
+  
+
+  <link rel="stylesheet" href="/vendor/highlight/github.min.css">
+
+  <!-- RSS / Atom -->
+  
+  <link rel="alternate" type="application/atom+xml" title="RSS" href="/zh/atom.xml">
+
+  <script defer src="/vendor/highlight/highlight.min.js"></script>
+
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+<link rel="stylesheet" href="/css/theme.css">
+
+
+  <title>Verilog — A practice approach | 现充|junyu33</title>
+<meta name="generator" content="Hexo 7.3.0"></head>
+
 <body>
-  <a href="https://blog.junyu33.me/en/2024/04/07/verilog/">Continue to the article</a>
+  <div class="head-nav">
+        <div class="inner">
+                <a href="/">
+                        现充|junyu33
+                </a>
+                <div class="right">
+                        
+                                <a href="/zh">首页</a>
+                                <a href="/zh/archives">归档</a>
+                                
+                                        <a href="/zh/categories">分类</a>
+                                
+                                
+                                        <a href="/zh/tags">标签</a>
+                                
+                                <a href="/">English</a>
+                                <a id="mirror-switch" data-lang="zh" target="_blank" rel="noopener" href="https://blog-cn.junyu33.me/">国内镜像</a>
+                        
+                </div>
+        </div>
+</div>
+
+  <main class="main">
+    <div class="post">
+    
+      <nav class="lang-switch" role="navigation" aria-label="Language switch">
+        
+          <a class="lang-pill"
+             href="/en/2024/04/07/verilog/"
+             hreflang="en">
+            <span class="lang-label">English</span>
+          </a>
+        
+      </nav>
+    
+
+	<h1>Verilog — A practice approach</h1>
+	<p>Backup of talk on 3/22/2024 from <a target="_blank" rel="noopener" href="https://ccsgeeks.github.io/">https://ccsgeeks.github.io/</a></p>
+<span id="more"></span>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page1.png'>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page2.png'>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page3.png'>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page4.png'>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page5.png'>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page6.png'>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page7.png'>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page8.png'>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page9.png'>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page10.png'>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page11.png'>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page12.png'>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page13.png'>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page14.png'>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page15.png'>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page16.png'>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page17.png'>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page18.png'>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page19.png'>
+<blockquote>
+<p>There is a typo in the code block above. It should be:</p>
+</blockquote>
+<pre><code>mem = 1    // 1
+mem += 1   // 3
+mem = 0    // 0
+mem -= 1   // 2
+</code></pre>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page20.png'>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page21.png'>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page22.png'>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page23.png'>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page24.png'>
+<img src='https://img.junyu33.me/blog/verilog/slides-export-page25.png'>
+
+</div>
+
+
+  </main>
+
+  
+  <button id="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" hidden>
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>
+    </svg>
+  </button>
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeRoot = document.documentElement;
+    const syncThemeToggle = () => themeToggle.setAttribute('aria-pressed', String(themeRoot.dataset.theme === 'dark'));
+    themeToggle.addEventListener('click', () => {
+      themeRoot.dataset.theme = themeRoot.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('blog-theme', themeRoot.dataset.theme); } catch {}
+      syncThemeToggle();
+    });
+    syncThemeToggle();
+    themeToggle.hidden = false;
+  </script>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.hljs) {
+      document.querySelectorAll('pre code').forEach(code => {
+        const classes = `${code.className} ${code.parentElement.className}`;
+        const language = classes.match(/\blang(?:uage)?-([\w-]+)\b/i)?.[1];
+        const supported = language
+          ? hljs.getLanguage(language)
+          : classes.split(/\s+/).some(name => hljs.getLanguage(name));
+        if (supported) hljs.highlightElement(code);
+      });
+    }
+
+    var a = document.getElementById('mirror-switch');
+    if (!a) return;
+
+    var mainHost = 'blog.junyu33.me';
+    var cnHost = 'blog-cn.junyu33.me';
+    var path = window.location.pathname + window.location.search + window.location.hash;
+    var lang = a.getAttribute('data-lang') || 'zh';
+
+    if (window.location.hostname === cnHost) {
+      a.href = 'https://' + mainHost + path;
+      a.textContent = lang === 'en' ? 'Main Site' : '主站';
+    } else {
+      a.href = 'https://' + cnHost + path;
+      a.textContent = lang === 'en' ? 'CN Mirror' : '国内镜像';
+    }
+  });
+  </script>
 </body>
 </html>

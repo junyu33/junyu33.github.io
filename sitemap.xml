@@ -342,12 +342,6 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://blog.junyu33.me/zh/2026/07/17/cheng/" />
   </url>
   <url>
-    <loc>https://blog.junyu33.me/zh/2021/11/17/clannad/</loc>
-    <lastmod>2021-11-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://blog.junyu33.me/en/2021/11/17/clannad/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://blog.junyu33.me/zh/2021/11/17/clannad/" />
-  </url>
-  <url>
     <loc>https://blog.junyu33.me/zh/2022/08/11/corctf2022/</loc>
     <lastmod>2022-08-11</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://blog.junyu33.me/en/2022/08/11/corctf2022/" />
@@ -399,12 +393,6 @@
     <lastmod>2021-10-17</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://blog.junyu33.me/en/2021/10/17/ctf03/" />
     <xhtml:link rel="alternate" hreflang="zh" href="https://blog.junyu33.me/zh/2021/10/17/ctf03/" />
-  </url>
-  <url>
-    <loc>https://blog.junyu33.me/zh/2024/11/15/danboneh/</loc>
-    <lastmod>2024-11-15</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://blog.junyu33.me/en/2024/11/15/danboneh/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://blog.junyu33.me/zh/2024/11/15/danboneh/" />
   </url>
   <url>
     <loc>https://blog.junyu33.me/zh/2021/11/23/ctf04/</loc>
@@ -833,12 +821,6 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://blog.junyu33.me/zh/2025/04/18/weil/" />
   </url>
   <url>
-    <loc>https://blog.junyu33.me/zh/2024/04/07/verilog/</loc>
-    <lastmod>2024-04-07</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://blog.junyu33.me/en/2024/04/07/verilog/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://blog.junyu33.me/zh/2024/04/07/verilog/" />
-  </url>
-  <url>
     <loc>https://blog.junyu33.me/zh/2023/01/10/winkernel_environ/</loc>
     <lastmod>2023-01-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://blog.junyu33.me/en/2023/01/10/winkernel_environ/" />
@@ -1141,7 +1123,6 @@
   <url>
     <loc>https://blog.junyu33.me/en/2021/11/17/clannad/</loc>
     <lastmod>2021-11-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://blog.junyu33.me/zh/2021/11/17/clannad/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://blog.junyu33.me/en/2021/11/17/clannad/" />
   </url>
   <url>
@@ -1201,7 +1182,6 @@
   <url>
     <loc>https://blog.junyu33.me/en/2024/11/15/danboneh/</loc>
     <lastmod>2024-11-15</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://blog.junyu33.me/zh/2024/11/15/danboneh/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://blog.junyu33.me/en/2024/11/15/danboneh/" />
   </url>
   <url>
@@ -1548,7 +1528,6 @@
   <url>
     <loc>https://blog.junyu33.me/en/2024/04/07/verilog/</loc>
     <lastmod>2024-04-07</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://blog.junyu33.me/zh/2024/04/07/verilog/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://blog.junyu33.me/en/2024/04/07/verilog/" />
   </url>
   <url>

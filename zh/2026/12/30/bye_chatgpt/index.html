@@ -268,7 +268,7 @@
 <li>彻底接受“历史对话正文和旧工具记录是既成历史”的常规产品语义。</li>
 </ol>
 <p>以及对应的架构图（至少这次我能看到项目全貌了，第一次我连系统怎么落地都没个影儿）：</p>
-<p><img src="https://img.junyu33.me/blog/bye_chatgpt/architecture.png?v=c813edb3" alt="迁移方案架构图"></p>
+<p><img src="https://img.junyu33.me/blog/bye_chatgpt/architecture.png?v=2be66044" alt="迁移方案架构图"></p>
 <p>代码量没有什么问题，我也没发现什么槽点。唯一不放心的一点仍然是 Gemini 阴魂不散的幻觉与略带谄媚的语言，但 Codex 应该可以很好的平衡它。于是我便让 Gemini 再次开干，循环从 Antigravity -&gt; ChatGPT -&gt; Codex -&gt; ChatGPT -&gt; Antigravity 变成了 Antigravity -&gt; Codex -&gt; Antigravity。</p>
 <h2 id="系统上线与测试">系统上线与测试</h2>
 <p>从这个子标题可以看出，这次总算是选择了正确的方向。当然，过程还是遇到了许多变数，挑五个最重要的讲：</p>

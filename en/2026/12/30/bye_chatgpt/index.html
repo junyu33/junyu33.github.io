@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    try {
+      if (localStorage.getItem('blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+    <meta name="description" content="As 2026 draws to a close, I thought the year&#39;s rapid advances in LLMs would consign my blog&#39;s develop category to the dustbin of history, right next to OI. As it turns out, the thing that got me writing in that category again was an LLM.">
+  
+
+  
+    <link rel="canonical" href="https://blog.junyu33.me/en/2026/12/30/bye_chatgpt/">
+  
+
+  
+    
+      <link rel="alternate" hreflang="zh" href="https://blog.junyu33.me/zh/2026/12/30/bye_chatgpt/">
+    
+  
+
+  <link rel="stylesheet" href="/vendor/highlight/github.min.css">
+
+  <!-- RSS / Atom -->
+  
+  <link rel="alternate" type="application/atom+xml" title="RSS" href="/en/atom.xml">
+
+  <script defer src="/vendor/highlight/highlight.min.js"></script>
+
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+<link rel="stylesheet" href="/css/theme.css">
+
+
+  <title>Migrating my ChatGPT data | 现充|junyu33</title>
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body>
+  <div class="head-nav">
+        <div class="inner">
+                <a href="/">
+                        现充|junyu33
+                </a>
+                <div class="right">
+                        
+                                <a href="/">Home</a>
+                                <a href="/archives">Archive</a>
+                                
+                                        <a href="/categories">Categories</a>
+                                
+                                
+                                        <a href="/tags">Tags</a>
+                                
+                                <a href="/zh">中文站</a>
+                                <a id="mirror-switch" data-lang="en" target="_blank" rel="noopener" href="https://blog-cn.junyu33.me/">CN Mirror</a>
+                        
+                </div>
+        </div>
+</div>
+
+  <main class="main">
+    <div class="post">
+    
+      <nav class="lang-switch" role="navigation" aria-label="Language switch">
+        
+          <a class="lang-pill"
+             href="/zh/2026/12/30/bye_chatgpt/"
+             hreflang="zh">
+            <span class="lang-label">中文</span>
+          </a>
+        
+      </nav>
+    
+
+	<h1>Migrating my ChatGPT data</h1>
+	<p>As 2026 draws to a close, I thought the year's rapid advances in LLMs would consign my blog's <code>develop</code> category to the dustbin of history, right next to <code>OI</code>.</p>
+<p>As it turns out, the thing that got me writing in that category again was an LLM.</p>
+<span id="more"></span>
+<h2 id="Background">Background</h2>
+<p>Back on November 2, while I was on vacation in Hainan, I got an email from OpenAI. It said, in essence:</p>
+<ol>
+<li>Starting October 29, the work and Codex usage included in your Pro plan will double.</li>
+<li>Over the next few weeks, your plan will move to a shared usage allowance. ChatGPT and Codex will draw from the same pool.</li>
+<li>Using Instant mode will not count against that shared allowance.</li>
+</ol>
+<p>The second point was plainly the important one. ChatGPT would lose its separate chat allowance, which had been its biggest advantage over Claude. I already thought Claude's models were slightly better, and at the same subscription price I got more usage out of it. That took ChatGPT off my personal Pareto frontier for choosing models, setting aside Anthropic's bans on Chinese accounts.</p>
+<p>I understand that a commercial company needs to recoup its costs. What got me was how disingenuous the email sounded. The subject promised more usage and a simpler way to work, and the sign-off thanked me for being part of the Pro community. My other account, on Plus, got no such email. Even setting aside the monetized discrimination and selective reporting, the account I'd opened in December 2024 had accumulated enough data for vendor lock-in to be a real concern. Compared with Codex, though, I'd effectively been getting my ChatGPT usage for free, and I didn't have much of a reason to do the work of migrating. So I made myself a deal. If the allowances really did merge &quot;in a few weeks,&quot; I'd set up my own chat platform and move two years of data onto it.</p>
+<p>Six weeks later, on December 18, the allowances really did merge. I got to work right away, which is where this story begins.</p>
+<h2 id="Defining-the-requirements-take-one">Defining the requirements, take one</h2>
+<p>My LLM workflow went like this. I discussed my requirements with ChatGPT 6.2 High. Once we'd settled on them, Gemini Neon medium in Antigravity planned each step, ChatGPT 6.2 Instant checked whether the requirements made sense (mostly acting as a relay), and GPT 6.2 Sol High in Codex implemented them. I'd pass Codex's results, good or bad, back through ChatGPT 6.2 Instant to Antigravity, then repeat. I had two reasons for doing it this way.</p>
+<ol>
+<li>Gemini still has a sycophancy problem. Even when I was writing papers, its related work was shaky, and the MPC implementations it wrote often had security problems. I wasn't about to hand it production implementation work.</li>
+<li>Chat mode with ChatGPT 6.2 Sol burns through its allowance quickly. To keep two years of context without exhausting the allowance, I had to switch to Instant. Codex was on my other Pro account, so it was unaffected.</li>
+</ol>
+<blockquote>
+<p>One feature I forgot to account for was that GPT is a master of defensive engineering. This would end badly. Consider that foreshadowing.</p>
+</blockquote>
+<p>GPT started by asking me to answer a series of requirements questions.</p>
+<blockquote>
+<p>Q1. What role do you want the self-hosted platform to play?</p>
+<p>A private space for long conversations about personal matters, philosophy, social cognition, and self-reflection, as well as fiction and ongoing narratives. I'll keep using ChatGPT and Codex to carry out research.</p>
+<p>Also add memory and support for uploading files and images.</p>
+<p>Q2. What kind of interface do you prefer?</p>
+<p>A general-purpose AI chat interface for everyday conversation and work. (I'm not particularly visually driven, so I didn't pick the tavern-style interface.)</p>
+<p>Q3. What basic interactions do you need?</p>
+<p>Branching, editing, model selection, Markdown, history search, export, and mobile support.</p>
+<p>Q4. How do you want to deploy the models?</p>
+<p>Mainly through cloud APIs, with the option of connecting local models.</p>
+<p>Q5. Which model providers do you want to connect?</p>
+<p>OpenAI, Anthropic, Google, DeepSeek.</p>
+<p>Q6. How much extra are you willing to spend on inference each month?</p>
+<p>Estimate the costs first, then set a budget.</p>
+<p>Q7. What cost-management features do you need?</p>
+<p>Use prompt caching to keep costs down.</p>
+</blockquote>
+<p>The first seven seemed necessary. Then the next four started to get weird.</p>
+<blockquote>
+<p>Q8. How should context be managed?</p>
+<p>A hybrid of recent verbatim messages, summaries of older messages, retrieval from relevant history, and long-term memory. (The assistant's default recommendation.)</p>
+<p>Q9. How should context be compressed?</p>
+<p>Automatically, with the option to edit, undo, or regenerate summaries. (The assistant's default recommendation.)</p>
+<p>Q10. How many recent turns should be kept verbatim?</p>
+<p>Adjust dynamically. (The assistant's default recommendation.)</p>
+<p>Q11. What advanced context controls do you need?</p>
+<p>Inspect, rebuild, tokens, and retrieve. (Preselected by the assistant, with pin and per-chat controls further down.)</p>
+</blockquote>
+<p>Wait, GPT. We're not even ten minutes into the project and you're already asking me about this stuff. Are you seriously planning to build the whole thing from scratch? I asked whether there was anything we could reuse. GPT found LibreChat, LobeHub, and Open WebUI, and stressed the design principle <strong>Reuse before Build</strong>. I picked LibreChat because LobeHub was more expensive to deploy and Open WebUI was &quot;relatively weaker&quot; on branching and editing conversations.</p>
+<p>Once we'd picked a platform, GPT asked four final questions.</p>
+<blockquote>
+<p>Memory — How should long-term memory work?</p>
+<p>Hybrid. Extract memories automatically, allow manual review, correction, and deletion, and keep fictional narratives separate from real personal memories.</p>
+<p>Migration — How much history should be migrated?</p>
+<p>All. Import the entire conversation history as faithfully as possible and build a retrieval index for memory.</p>
+<p>Access — Who should be able to use it?</p>
+<p>Private. Just me, with public registration disabled.</p>
+<p>Execution — How far should implementation go?</p>
+<p>PoC. Audit and deploy an isolated prototype, then decide whether to put it into production after acceptance testing.</p>
+</blockquote>
+<p>That wrapped up the first round of requirements. I sent GPT's final implementation prompt for Gemini to Antigravity, and the tedious loop of relaying messages began.</p>
+<h2 id="GPT-said-it-was-going-to-build-a-financial-grade-memory-database">GPT said it was going to build a financial-grade memory database</h2>
+<p>Once the requirements were settled, I switched ChatGPT from 6.2 High to Instant to save on usage. My job was to go round and round: Antigravity → ChatGPT → Codex → ChatGPT → Antigravity.</p>
+<p>For the first few rounds, I paid close attention to the most important and weakest link in the chain: ChatGPT's output. I checked whether it sounded like it knew what it was doing. But people get lazy. If a response was &quot;only a little off,&quot; and fixing the prompt looked like more effort than the problem warranted, I tended to let it through. The drift works like the graph of 0.99^x. After enough iterations, you're a long way from 1.</p>
+<blockquote>
+<p>At one point I even asked Codex to write an automatic relay so I could stop doing this by hand. It kept switching foreground windows and getting in the way of my other work, so I gave up on it. In hindsight, keeping my hands on the controls was a very good call.</p>
+</blockquote>
+<p>First, GPT proposed building &quot;a verification system independent of the code under test before implementing the migration itself.&quot; That meant:</p>
+<ul>
+<li>Generating synthetic ChatGPT exports.</li>
+<li>Building an independent data correctness verifier.</li>
+<li>Verifying conversation trees, messages, attachments, identities, and data integrity.</li>
+<li>Establishing regression test fixtures for later milestones.</li>
+</ul>
+<p>That sounded reasonable. I thought we might reuse the code, so I told it to keep going.</p>
+<p>Next, &quot;to preserve the original ChatGPT exports,&quot; GPT designed its own archive system with transaction recovery. That meant:</p>
+<ul>
+<li>Byte-for-byte preservation of the original ZIP and attachments.</li>
+<li>SHA-256-based content-addressed storage and deduplication.</li>
+<li>An SQLite archive catalog and metadata management.</li>
+<li>Write transactions, concurrency control, crash recovery, and cleanup of leftover data.</li>
+<li>Access isolation between different data owners.</li>
+</ul>
+<p>I could live with that too. What if the system ended up running for years? Maybe a production system really did need those things. I let it continue.</p>
+<p>Then we got to stage three. GPT wanted to implement &quot;Guard Authority and cross-recovery-domain rollback protection.&quot; I was already having trouble following. GPT explained that &quot;the goal is not just to delete data, but to ensure that restoring an old backup cannot bring back access to revoked data.&quot; This required:</p>
+<ul>
+<li>An authoritative authorization system independent of the retrieval index.</li>
+<li>Binding data to its sources and precisely revoking it.</li>
+<li>Cross-recovery-domain rollback protection.</li>
+<li>Host incarnation.</li>
+<li>Writer fencing to isolate stale writers.</li>
+<li>Staged PREPARE / APPLY / FINALIZE transitions.</li>
+<li>Whole-graph reachability checks.</li>
+<li>Checks for filesystem object identity, stale file handles, and path replacement.</li>
+<li>Optimizations for hundreds of thousands of bindings and gigabyte-scale archives.</li>
+</ul>
+<p>Something already felt off. But my 3 GB data export hadn't come through yet, the tokens were there to be used, and what harm could a little more code do? So <strong>I let it keep going</strong>. By the end of that stage, Codex had written 92 test methods and 281 test cases. I even caught myself feeling pretty pleased about how &quot;robust&quot; the system was.</p>
+<p>At stage four, GPT seemed to come to its senses. It was finally working on things I needed for the migration:</p>
+<ul>
+<li>Mapping ChatGPT conversation trees to LibreChat's data model.</li>
+<li>Migrating message branches, edit history, attachments, and original timestamps.</li>
+<li>Mapping Projects, pin order, bookmarks, and archive status.</li>
+<li>Building the search index.</li>
+<li>Generating an offline workspace.</li>
+</ul>
+<p>Codex did a good job, as it turned out. I figured the hardest part was behind us and all we had left were some frontend adjustments. So <strong>I let my guard down</strong>.</p>
+<p>Then came stage five, where things really went off the rails: long-term memory. ChatGPT bolted like a runaway horse and did all of this:</p>
+<ul>
+<li>M5.1: Strongly typed fact ledger</li>
+<li>M5.2: Request-level delivery authorization
+<ul>
+<li>M5.2b: Request-level delivery authorization proxy</li>
+</ul>
+</li>
+<li>M5.3: Long-term memory retrieval and reasoning
+<ul>
+<li>M5.3.1: Bitemporal historical queries</li>
+<li>M5.3.2: Long-term memory benchmark (L0–L8)</li>
+<li>M5.3.3: Retrieval algorithm optimization
+<ul>
+<li>Round 1: Lexical retrieval</li>
+<li>Round 2: Semantic vectors and hybrid retrieval</li>
+<li>Round 3: Evidence sufficiency and abstention</li>
+</ul>
+</li>
+<li>M5.3.4: Planner and multi-hop reasoning over evidence
+<ul>
+<li>Synthetic end-to-end validation</li>
+<li>Arm 4 and cost controls</li>
+<li>DeepSeek API integration</li>
+<li>Real-model E2E Pilot Round 1</li>
+<li>Prompt/schema contract fixes</li>
+<li>Real-model E2E Pilot Round 2</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>Yes, you read that right. What used to be an entire stage's worth of work was now a third-level heading. By the time I looked up, the horse was long gone. I don't know whether the problem was that this so-called GPT 6.2 Instant couldn't hold on to the context (I later learned it was actually GPT 6 Luna, another bit of selective reporting), or whether this was simply the aftermath of my own lack of supervision. Either way, when I saw that this stretch of vibe coding had produced 25,000 lines of code, 139 documents, and 11 Git tags, I knew another pile of shit had been born.</p>
+<hr>
+<p>Then came a scene plenty of vibe coders will recognize. I asked GPT, &quot;Let me ask you something. What are we doing right now?&quot; Here's the gist of its answer:</p>
+<blockquote>
+<p>That's an important question, because there are signs that we're drifting away from the original goal again.</p>
+<p>We found that writing more keyword rules, similarity thresholds, abstention conditions, and semantic decision logic kept producing new edge cases.</p>
+<p>Fixing one error could introduce another.</p>
+<p>By the end, we were using a deterministic program to simulate an LLM's ability to understand meaning.</p>
+<p>And we already had an LLM.</p>
+<p>So the principle we settled on was:</p>
+<p>Reuse before Build — use existing capabilities first and customize only where they can't meet our particular needs.</p>
+</blockquote>
+<p>So <em>now</em>, with a sudden rush of post-nut clarity, you remember Reuse before Build? And GPT still wouldn't concede much. It insisted there was a good case for building everything up through M5.2 ourselves, and even argued there was some justification for the bitemporal historical queries in M5.3.1.</p>
+<p>I had no idea what a bitemporal query even was, so I asked why we needed it. GPT finally admitted:</p>
+<blockquote>
+<p>I took your emphasis on <strong>continuity of self, historical fidelity, and correcting memories</strong> and inferred an engineering requirement to reconstruct exact historical states.</p>
+<p>There was some logic to that inference, but I didn't adequately check whether you actually needed that degree of precision, or whether an existing memory system already met your practical needs.</p>
+<p>This was scope creep.</p>
+</blockquote>
+<p>Finally, I asked why it could make that kind of mistake too. GPT finally &quot;seemed to realize what it had done&quot;:</p>
+<blockquote>
+<p>I'm susceptible to a common engineering mistake: <strong>locally reasonable decisions can obscure drift away from the overall goal</strong>.</p>
+<p>In this project, I failed to stop that drift in time and actively pushed it further.</p>
+<p>We'd built an audit for <strong>whether the implementation was correct</strong>, with no audit for <strong>whether the requirements were necessary</strong>.</p>
+<p>In the research terms you're used to, we kept proving that the solutions to individual subproblems were correct without checking whether we'd quietly replaced the original problem.</p>
+<p><strong>Local correctness does not imply global optimality.</strong></p>
+<p>The code's correctness wasn't the issue. The objective function had drifted.</p>
+</blockquote>
+<p>I had no way of knowing whether GPT could really &quot;learn its lesson,&quot; so I decided to retire it as the relay and hand requirements analysis to Antigravity as well.</p>
+<h2 id="Defining-the-requirements-take-two">Defining the requirements, take two</h2>
+<p>I told GPT, &quot;Forget it. Give me the full context, including what I wanted to build in the first place, and let Gemini review it for overengineering.&quot; I fed the result to Antigravity and asked just how far gone the project was. Gemini Neon replied:</p>
+<blockquote>
+<p>The project has severe, systemic overengineering and scope creep.</p>
+<ul>
+<li>The initial versions of Phase 1 and Phase 2 (December 18) were broadly on the right track.</li>
+<li>The turning point was Phase 3A.0 / M3 (the evening of December 18 through December 19), when the planner recast a private, single-user chat platform as a multi-tenant authority core resembling a distributed storage and strongly consistent audit system.</li>
+<li>Between M5.3.1 and M5.3.4 (December 21–23), it turned into a research project to build a memory system and agent framework from scratch.</li>
+</ul>
+</blockquote>
+<p>Apparently, things really did start going wrong right around the point where I thought, &quot;Something already felt off.&quot; Gemini then offered its own starting plan:</p>
+<ol>
+<li>Get LibreChat v0.8.9 running on day one with all four providers configured and start using it for everyday chats.</li>
+<li>Put the original 3 GB ChatGPT ZIP, untouched, into an encrypted off-site Restic cold backup. Zero lines of archive code.</li>
+<li>Write a fault-tolerant importer of roughly 300 lines to move conversation history, archive status, and attachments into the database. Run <code>mongodump</code> beforehand as a safety net. Zero lines of complex rollback state machines.</li>
+<li>Use a self-hosted Mem0 MCP server for tagged long-term memory, or build a minimal SQLite-backed MCP server in roughly 400 lines with OpenAI- or DeepSeek-compatible embeddings.</li>
+<li>Accept the ordinary product behavior that old conversation text and tool records are a record of what already happened.</li>
+</ol>
+<p>It also gave me an architecture diagram. At least this time I could see the whole project. The first time, I couldn't even picture what it would look like once deployed.</p>
+<p><img src="/images/bye_chatgpt/architecture.png" alt="Architecture diagram for the migration plan"></p>
+<p>The amount of code looked reasonable, and I didn't see much to complain about. I still didn't trust Gemini's persistent hallucinations or its slightly sycophantic tone, but Codex could probably balance those out. So I let Gemini get back to work. My loop went from Antigravity → ChatGPT → Codex → ChatGPT → Antigravity to Antigravity → Codex → Antigravity.</p>
+<h2 id="Going-live-and-testing">Going live and testing</h2>
+<p>As the heading suggests, we finally picked the right direction. There were still plenty of surprises along the way. Here are the five biggest ones.</p>
+<ul>
+<li>My export was 3.9 GB and contained 1,227 conversations, 92,606 prompts, and 308,705 messages, since a model's reasoning can produce multiple messages. During the actual migration we ran into changes in the export format, problems matching attachments, a disk space shortage, insufficient memory for vector indexing, and a Meilisearch sync that stalled at 37.8%. I had to increase the server's disk from 50 GB to 60 GB, which raised my monthly server bill by 20%.</li>
+<li>Upstream OpenMemory MCP had been archived, and Mem0 had no ready-made official integration for LibreChat. We changed the architecture again and killed off Mem0. The replacement was LibreChat's native memory, the existing 512-dimensional Meilisearch vector index, and a 120-line read-only <code>history-mcp</code>.</li>
+<li>Connecting the four providers exposed several issues. OpenAI requests failed, OpenAI and Gemini token counts showed zero, and DeepSeek emitted tool calls as plain text. In the end, changing LibreChat's configuration and switching to native adapters resolved them.</li>
+<li>There was so much conversation history that even after having an LLM go through all of it, the reconstructed memory contained 493 entries, roughly 25,800 tokens. LibreChat's native memory only had room for 4,000 tokens. I used my existing ChatGPT Saved Memories as the first layer of always-on context, with conversation history and the full memory archive available as a second layer through on-demand semantic retrieval. I also raised the native memory limit from 4,000 to 10,000 tokens to leave room for growth.</li>
+<li>Some conversations were thousands of messages long. Loading the whole thing into the frontend could make the browser run out of memory. Loading long conversations in pages fixed that and made them nicer to browse on desktop and mobile.</li>
+</ul>
+<blockquote>
+<p>The absurd part is that, in a sense, the real user data was a much tougher stress test than GPT's synthetic data had ever been.</p>
+</blockquote>
+<p>Once the import was mostly done, I ran the memory test I'd agreed on with ChatGPT. In short, ChatGPT picked nine questions from two years of history, ordered from easy to hard. They ranged from confirming basic facts to analyzing the trajectory of my life from childhood through 2026, including turning points and connections. DeepSeek v4.1 Flash took the test, using my 90,000-plus old prompts, the <code>history-mcp</code> tool, and LibreChat's always-on context as sources.</p>
+<p>DeepSeek surprised me. It answered eight out of nine correctly! The one it missed was the second-to-last, and honestly, I couldn't remember the answer either, haha. That told me I'd essentially achieved what I set out to do. I had two years of data and memories back in my own hands.</p>
+<h2 id="What-ChatGPT-and-LibreChat-each-do-well">What ChatGPT and LibreChat each do well</h2>
+<p>As a mature commercial platform, ChatGPT used to have some important advantages.</p>
+<ul>
+<li>First and most importantly, it used text and visuals together very well. For abstract material that calls for a lot of diagrams, like GPU programming, I think GPT can match or even surpass a textbook. A textbook can't zero in on the exact bit you didn't understand.</li>
+<li>The chat model felt very human once it had my memories to work with. Of course, OpenAI's recent decision to combine chat and work feels like shooting itself in the foot. Somewhere in the middle of a conversation it suddenly switches to work, and the mood is gone.</li>
+<li>Scheduled tasks used to work really well. I used them for daily news, stock-market updates, and weather, but they started getting unreliable in November. My guess is that scheduled tasks use that garbage Luna model even when I select 6.2 Sol High and still have usage left. Nowadays I get fewer than half the news items each time.</li>
+<li>And finally, there was the effectively free chat allowance.</li>
+</ul>
+<p>By now, of those four advantages, about one and a half remain.</p>
+<p>For LibreChat, the biggest advantage is control over my data. Second, the systemd setup I wrote to replace scheduled tasks is much more reliable than ChatGPT's current offering. Third, DeepSeek is extremely cheap. Using it in place of the Plus account I've had for two years might cost less than half as much. The drawbacks are obvious too. I can't set up a scheduled task with one prompt like I used to, and DeepSeek's output sounds distinctly machine-written. <strong>I don't know if I can put up with it.</strong></p>
+<p>Which brings me back to the filename, <code>bye_chatgpt.md</code>. My ChatGPT student subscription expires on January 28, 2027. I hope Chinese models have improved enough by then for me to actually live up to that filename.</p>
+
+</div>
+
+
+  </main>
+
+  
+  <button id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>
+    </svg>
+  </button>
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeRoot = document.documentElement;
+    const syncThemeToggle = () => themeToggle.setAttribute('aria-pressed', String(themeRoot.dataset.theme === 'dark'));
+    themeToggle.addEventListener('click', () => {
+      themeRoot.dataset.theme = themeRoot.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('blog-theme', themeRoot.dataset.theme); } catch {}
+      syncThemeToggle();
+    });
+    syncThemeToggle();
+    themeToggle.hidden = false;
+  </script>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.hljs) {
+      document.querySelectorAll('pre code').forEach(code => {
+        const classes = `${code.className} ${code.parentElement.className}`;
+        const language = classes.match(/\blang(?:uage)?-([\w-]+)\b/i)?.[1];
+        const supported = language
+          ? hljs.getLanguage(language)
+          : classes.split(/\s+/).some(name => hljs.getLanguage(name));
+        if (supported) hljs.highlightElement(code);
+      });
+    }
+
+    var a = document.getElementById('mirror-switch');
+    if (!a) return;
+
+    var mainHost = 'blog.junyu33.me';
+    var cnHost = 'blog-cn.junyu33.me';
+    var path = window.location.pathname + window.location.search + window.location.hash;
+    var lang = a.getAttribute('data-lang') || 'zh';
+
+    if (window.location.hostname === cnHost) {
+      a.href = 'https://' + mainHost + path;
+      a.textContent = lang === 'en' ? 'Main Site' : '主站';
+    } else {
+      a.href = 'https://' + cnHost + path;
+      a.textContent = lang === 'en' ? 'CN Mirror' : '国内镜像';
+    }
+  });
+  </script>
+</body>
+</html>

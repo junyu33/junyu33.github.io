@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <script>
+    try {
+      if (localStorage.getItem('blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+    <meta name="description" content="2026 年已经接近尾声，我本以为自己 develop 这个分类，会因为 LLM 这一年的迅速发展，跟 OI 一样进入历史的垃圾堆。 但事实却颇有戏剧性，让我写下这篇 post 的契机，却刚好又与 LLM 有关。">
+  
+
+  
+    <link rel="canonical" href="https://blog.junyu33.me/zh/2026/12/30/bye_chatgpt/">
+  
+
+  
+    
+      <link rel="alternate" hreflang="en" href="https://blog.junyu33.me/en/2026/12/30/bye_chatgpt/">
+    
+  
+
+  <link rel="stylesheet" href="/vendor/highlight/github.min.css">
+
+  <!-- RSS / Atom -->
+  
+  <link rel="alternate" type="application/atom+xml" title="RSS" href="/zh/atom.xml">
+
+  <script defer src="/vendor/highlight/highlight.min.js"></script>
+
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+<link rel="stylesheet" href="/css/theme.css">
+
+
+  <title>ChatGPT 数据迁移记 | 现充|junyu33</title>
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body>
+  <div class="head-nav">
+        <div class="inner">
+                <a href="/">
+                        现充|junyu33
+                </a>
+                <div class="right">
+                        
+                                <a href="/zh">首页</a>
+                                <a href="/zh/archives">归档</a>
+                                
+                                        <a href="/zh/categories">分类</a>
+                                
+                                
+                                        <a href="/zh/tags">标签</a>
+                                
+                                <a href="/">English</a>
+                                <a id="mirror-switch" data-lang="zh" target="_blank" rel="noopener" href="https://blog-cn.junyu33.me/">国内镜像</a>
+                        
+                </div>
+        </div>
+</div>
+
+  <main class="main">
+    <div class="post">
+    
+      <nav class="lang-switch" role="navigation" aria-label="Language switch">
+        
+          <a class="lang-pill"
+             href="/en/2026/12/30/bye_chatgpt/"
+             hreflang="en">
+            <span class="lang-label">English</span>
+          </a>
+        
+      </nav>
+    
+
+	<h1>ChatGPT 数据迁移记</h1>
+	<p>2026 年已经接近尾声，我本以为自己 <code>develop</code> 这个分类，会因为 LLM 这一年的迅速发展，跟 <code>OI</code> 一样进入历史的垃圾堆。</p>
+<p>但事实却颇有戏剧性，让我写下这篇 post 的契机，却刚好又与 LLM 有关。</p>
+<span id="more"></span>
+<h2 id="背景">背景</h2>
+<p>时间回到 11 月 2 日，我在海南度假的时候收到来自 OpenAI 的一个邮件，大意有三点：</p>
+<ol>
+<li>自 10 月 29 日起，你的 Pro 套餐所含的 work 和 Codex 使用额度将增至目前的两倍。</li>
+<li>你的套餐将在未来几周内采用共享额度机制。ChatGPT 和 Codex 将共用一份额度。</li>
+<li>使用 Instant 模式不会消耗共享额度。</li>
+</ol>
+<p>明眼人都能看出，重点在第二条：ChatGPT 将不再拥有自己独立的对话额度——这意味着它失去了相对 Claude 的最大优势。而 Claude 本身模型能力比 ChatGPT 略胜一筹，付出同样的订阅费，用量也比 ChatGPT 更多。实质上就等价于 ChatGPT 掉出了我选择模型的 Pareto Frontier（Anthropic 封中国号这个因素不考虑）。</p>
+<p>当然，作为商业公司，成本回收的压力客观存在，这是可以理解的。关键是这个邮件写得又贼虚伪，标题是“使用额度更多，工作方式更简单”，结尾又是“感谢你成为 Pro 社区的一员”——而我另一个 Plus 号根本没收到类似的邮件。即使不考虑这种 monetized discrimination 和 selective reporting，我这个从 24 年 12 月重新注册的号，也积累了可观的用户数据，存在 vendor lock-in 的风险。只不过相对 Codex，ChatGPT 这边确实近乎是白嫖般使用，我也的确没有足够的 trigger 去做数据迁移的工作。因此我当时做好了决定：如果“几周之后”真的要合并额度的话，我便立刻搭建自己的 chat 平台，并将过去两年的数据迁移到自己的平台中。</p>
+<p>然后合并额度的事情，在六周后的 12 月 18 日真的落地了。于是我没有拖延，这篇博客的故事就开始了。</p>
+<h2 id="第一次确定需求">第一次确定需求</h2>
+<p>我的 LLM 工作流是这样设置的：首先我跟 ChatGPT 6.2 High 沟通自己的需求；确定需求之后，由 Antigravity 的 Gemini Neon medium 开始出具每一步方案，并由 ChatGPT 6.2 Instant 分析需求是否合理（实质上就是做个中转），Codex 的 GPT 6.2 Sol High 进行实现；Codex 将实施成功/失败的结果又经过 ChatGPT 6.2 Instant 中转给 Antigravity，往复循环。我这样做主要考虑到两个因素：</p>
+<ol>
+<li>Gemini 模型的谄媚依旧存在：就连之前写论文的时候，related work 做得不扎实，写的 MPC 协议实现也经常有安全问题，我自然不敢把生产级 impl 工作交给它。</li>
+<li>ChatGPT 6.2 Sol 的 Chat 模式很不耐用，为了防止额度耗尽但同时不丢掉两年账号的 context，我不得不用 Instant 节省成本（Codex 用的另一个 Pro 号，因此不受影响）。</li>
+</ol>
+<blockquote>
+<p>但我少考虑了 GPT 是防御性领域大神这一重要 feature，因此酿成了后文的惨剧，这里先埋个伏笔。</p>
+</blockquote>
+<p>首先来到 GPT 让我回答需求问题的阶段：</p>
+<blockquote>
+<p>Q1. 你希望自建的平台最终承担什么角色？</p>
+<p>私人长对话专用平台：用于私人交流、哲学讨论、社会认知、自我反思、小说及持续叙事。科研执行继续使用 ChatGPT 和 Codex；</p>
+<p>另外添加记忆和允许上传文件/图片功能</p>
+<p>Q2. 你倾向于哪种对话界面？</p>
+<p>通用 AI 聊天界面，兼顾日常交流与工作使用。（我不是视觉动物，所以没有选择酒馆）</p>
+<p>Q3. 需要哪些基本交互能力？</p>
+<p>branch, edit, models, markdown, (history) search, export, mobile</p>
+<p>Q4. 希望采用怎样的模型部署方式？</p>
+<p>云端 API 为主，保留本地模型接入能力</p>
+<p>Q5. 希望接入哪些模型供应商？</p>
+<p>OpenAI, Anthropic, Google, DeepSeek</p>
+<p>Q6. 每月能够接受多少额外推理开支？</p>
+<p>先做成本测算，再确定预算</p>
+<p>Q7. 需要哪些成本管理功能？</p>
+<p>利用 Prompt Caching 降低使用成本</p>
+</blockquote>
+<p>前七个问题看上去确实必要，但接下来四个问题就开始不对劲了：</p>
+<blockquote>
+<p>Q8. 上下文管理策略？</p>
+<p>混合式管理：近期原文、早期摘要、相关历史检索及长期记忆相结合（助手默认推荐）</p>
+<p>Q9. 上下文压缩策略？</p>
+<p>自动压缩，但允许用户调整、撤销或重新生成摘要（助手默认推荐）</p>
+<p>Q10. 保留多少轮近期原始对话？</p>
+<p>动态调整（助手默认推荐）</p>
+<p>Q11. 高级上下文控制功能？</p>
+<p>inspect, rebuild, tokens, retrieve（助手默认勾选，后面还有两个 pin 和 perchat）</p>
+</blockquote>
+<p>不是，怎么项目开始不到十分钟，GPT 你开始问我这么细节的问题了，你不会真要从头开始实现一个吧！于是我问 GPT 有没有现有的轮子，它找到了 LibreChat、LobeHub、Open WebUI，并强调了 <strong>Reuse before Build</strong> 这一设计原则。最后我选择了 LibreChat，原因是 LobeHub 部署成本较高，Open WebUI 对话分支与编辑“相对不占优势”。</p>
+<p>选好轮子后，GPT 给出了最后四个问题：</p>
+<blockquote>
+<p>Memory — 长期记忆机制？</p>
+<p>Hybrid	自动提取，允许人工审核、更正和删除，并隔离虚构叙事与真实个人记忆</p>
+<p>Migration — 历史数据迁移范围？</p>
+<p>All	尽可能完整导入全部历史会话，并建立记忆检索索引</p>
+<p>Access — 用户访问范围？</p>
+<p>Private	仅本人使用，关闭公开注册</p>
+<p>Execution — 项目实施范围？</p>
+<p>PoC	审计并部署隔离原型，验收后再决定正式生产部署</p>
+</blockquote>
+<p>就这样，第一轮需求调研结束。我把 GPT 最终的 Gemini 实施 Prompt 发给 Antigravity 之后，无趣的传话筒 loop 就开始了。</p>
+<h2 id="GPT-说它要建造金融级记忆数据库">GPT 说它要建造金融级记忆数据库</h2>
+<p>在需求完成之后，我便如上文所说，把 ChatGPT 从 6.2 High 调到了 Instant 以节省成本。我所做的事情就是 Antigravity -&gt; ChatGPT -&gt; Codex -&gt; ChatGPT -&gt; Antigravity 这样来回反复。</p>
+<p>刚开始几轮，我还会认真查看整个流程中最关键、但又薄弱的环节——也就是 ChatGPT 的输出，判断是否像那回事。但人总是有惰性的，如果一个输出“不是偏离得那么离谱”（纠正 prompt 的成本高于自己预估的影响），就会倾向懒得修改，直接 continue。但这种偏离就像 0.99^x 这种函数图象一样，多轮迭代之后，早已离开了原来 1 的位置。</p>
+<blockquote>
+<p>我中途甚至还想让 Codex 给我写一个自动传话系统，让我彻底解放自己的双手。但因为这个系统的窗口切换会影响前台，导致我无法完成其他工作，于是便作罢了。事后证明当初没有把自己的双手交出去是多么明智的选择。</p>
+</blockquote>
+<p>具体而言，一开始 GPT 说要在“正式实现数据迁移之前，先开发一套独立于被测代码的验证系统”，具体而言要实现：</p>
+<ul>
+<li>构造合成 ChatGPT 导出数据。</li>
+<li>建立独立的数据正确性验证器。</li>
+<li>验证会话树、消息、附件、身份及数据完整性。</li>
+<li>建立后续 milestone 共用的回归测试基准。</li>
+</ul>
+<p>我认为这的确合理，因为我觉得之后可能会复用这套代码，于是让它继续。</p>
+<p>下一步，GPT “为了保存原始 ChatGPT 导出数据，自行实现了一套具有事务恢复能力的归档系统”，然后实现：</p>
+<ul>
+<li>原始 ZIP 与附件的字节级保存。</li>
+<li>基于 SHA-256 的内容寻址存储与去重。</li>
+<li>SQLite 归档目录及元数据管理。</li>
+<li>写入事务、并发控制、故障恢复及残留数据清理。</li>
+<li>不同数据所有者之间的访问隔离。</li>
+</ul>
+<p>这也能接受，万一这个系统要用好几年呢，生产级别的系统可能确实需要这些东西，于是我也继续了。</p>
+<p>再接着到了第三阶段，GPT 说要实现“Guard Authority 与跨恢复域防回滚”，这里我已经有点看不懂它在说什么了，GPT 解释是“其目标不仅是删除数据，还要保证恢复旧备份后，被撤回的数据不会重新获得访问权限”，需要开发：</p>
+<ul>
+<li>独立于检索索引的权威授权系统。</li>
+<li>数据来源绑定与精确撤回。</li>
+<li>跨恢复域防回滚机制。</li>
+<li>Host incarnation（主机实例身份）。</li>
+<li>Writer fencing（隔离过期写入者）。</li>
+<li>PREPARE / APPLY / FINALIZE 分阶段状态转换。</li>
+<li>全图可达性检查。</li>
+<li>文件系统对象身份、旧文件句柄及路径替换检查。</li>
+<li>面向十万级绑定和 GB 级归档的优化。</li>
+</ul>
+<p>当时我感觉已经不太对劲，但毕竟我的 3GB 用户数据导出还没有下来，token 不用白不用，代码多写点也没坏处，于是<strong>仍然让它继续了</strong>。这一段完成之后，Codex 写了 92 个测试方法和 281 个测试用例——我甚至开始有了一种“系统非常 robust”的满足感。</p>
+<p>到了第四阶段，GPT 似乎变得正常了，它终于回到了面向我迁移数据的一些需求，例如：</p>
+<ul>
+<li>ChatGPT 会话树向 LibreChat 数据模型的映射。</li>
+<li>消息分支、编辑历史、附件及原始时间戳迁移。</li>
+<li>Projects、置顶顺序、书签和归档状态映射。</li>
+<li>搜索索引构建。</li>
+<li>离线工作区生成。</li>
+</ul>
+<p>事后证明 Codex 也完成得很好。我便以为项目最困难的地方已经过去，之后只是前端界面的一些调整，于是便<strong>放松了警惕</strong>。</p>
+<p>最后，我们便来到了真正疯狂的第五阶段：长期记忆系统。ChatGPT 像脱缰的野马一样做了以下这些事情：</p>
+<ul>
+<li>M5.1：强类型事实账本</li>
+<li>M5.2：请求级投递授权
+<ul>
+<li>M5.2b：请求级投递授权代理</li>
+</ul>
+</li>
+<li>M5.3：长期记忆检索与推理
+<ul>
+<li>M5.3.1：双时间轴历史查询</li>
+<li>M5.3.2：长期记忆 Benchmark（L0–L8）</li>
+<li>M5.3.3：检索算法优化
+<ul>
+<li>Round 1：词法检索</li>
+<li>Round 2：语义向量与混合检索</li>
+<li>Round 3：证据充分性判断与拒答</li>
+</ul>
+</li>
+<li>M5.3.4：Planner 与多跳证据推理
+<ul>
+<li>合成端到端验证</li>
+<li>Arm 4 与费用控制</li>
+<li>DeepSeek API 接入</li>
+<li>Real-model E2E Pilot Round 1</li>
+<li>Prompt/Schema 契约修复</li>
+<li>Real-model E2E Pilot Round 2</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>是的你没看错，之前一个 stage 的工作量，现在仅仅相当于一个三级标题！当我回过神来，我才意识到这匹野马早已脱缰到了我看不见的地方。当然，我也不知道是不是这个所谓的 GPT 6.2 Instant（事后我知道实际上是 GPT 6 Luna，没错，这又是一种 selective reporting）hold 不住上下文的问题，还是我自己疏于监督的 aftermath。但无论如何，当我发现这段 vibe coding 产生了 2.5 万行代码、139 份文档和 11 个 git tags 之后，我便知道——又一坨屎山诞生了。</p>
+<hr>
+<p>接着是可能众多 vibe coders 会遇到的经典一幕。我开始问 GPT：“我现在问你一个问题，我们现在是在做什么？”，GPT 给出以下回答（摘要）：</p>
+<blockquote>
+<p>这个问题很重要。因为我们现在已经有再次偏离原始目标的迹象。</p>
+<p>我们当时发现，继续编写关键词规则、相似度阈值、拒答条件和语义判断逻辑，会不断遇到新的边界情况。</p>
+<p>修复一种错误，就可能引入另一种错误。</p>
+<p>最后，我们实际上是在用确定性程序模拟 LLM 的语义理解能力。</p>
+<p>而我们明明已经拥有 LLM。</p>
+<p>因此，当时确定的原则是：</p>
+<p>Reuse before Build——优先复用已有能力，只对无法满足自身特殊需求的部分进行定制。</p>
+</blockquote>
+<p>你这个时候贤者模式，才想起 Reuse before Build 这句话吗？关键是 GPT 仍然嘴硬，认为 M5.2 及其之前的代码具有较高的自研必要性，甚至认为 M5.3.1 的双时间轴历史查询也是有一定依据的。</p>
+<p>然后我满脸问号，根本不知道双时间轴是什么玩意儿，我便继续追问：“为什么要双时间轴历史查询？”，GPT 终于承认：</p>
+<blockquote>
+<p>我把你对<strong>自我连续性、历史真实性和记忆修正</strong>的重视，进一步推导成了对精确历史状态重建的工程需求。</p>
+<p>这个推导并非毫无道理，但我没有充分验证：你是否真的需要这种精确程度，以及现有记忆系统是否已经能够满足实际使用需求。</p>
+<p>这是需求膨胀。</p>
+</blockquote>
+<p>最后我问，为什么你也会犯这种错误，GPT 终于“貌似知道了自己的错误”：</p>
+<blockquote>
+<p>因为我也会出现一种典型的工程认知错误：<strong>局部合理性掩盖了全局目标的偏离</strong>。</p>
+<p>而且在这个项目中，我不仅没有及时阻止这种偏离，还主动推动了它。</p>
+<p>因为我们建立的是<strong>实现正确性审计</strong>，而不是<strong>需求必要性审计</strong>。</p>
+<p>用你熟悉的科研语言来说，我们此前不断证明各个子问题的解是正确的，却没有定期检查原始问题是否已经被替换。</p>
+<p><strong>局部正确性不蕴含全局最优性。</strong></p>
+<p>这次不是代码正确性出了问题，而是目标函数发生了漂移。</p>
+</blockquote>
+<p>当然我也无法确认 GPT 是否真的有“吸取教训”的能力，于是我决定 cancel 掉这个传话筒的职责，把需求分析也交给 Antigravity 搞定。</p>
+<h2 id="第二次确定需求">第二次确定需求</h2>
+<p>于是我发给 GPT：“算了，你干脆给出全部 context，包括我当时想做什么项目，让 Gemini 重审一下目前有没有过度设计”，并把 GPT 生成的结果喂给 Antigravity，让它告诉我现在项目已经无可救药到了什么程度。Gemini Neon 给出的回答是：</p>
+<blockquote>
+<p>项目存在严重且系统性的过度设计（Overengineering）与需求膨胀（Scope Creep）。</p>
+<ul>
+<li>Phase 1 &amp; Phase 2 初版（12/18）方向基本正确；</li>
+<li>真正的分水岭发生在 Phase 3A.0 / M3（12/18 晚–12/19），规划者将单用户私人聊天平台重构为接近分布式存储/强一致审计系统的多租户权威内核；</li>
+<li>在 M5.3.1 → M5.3.4（12/21–12/23）彻底滑向“自研记忆系统与 Agent 框架科研项目”。</li>
+</ul>
+</blockquote>
+<p>看来事实的确是从“当时我感觉已经不太对劲”时开始不对劲的，最后 Gemini 给出了它自己的初始方案：</p>
+<ol>
+<li>用 LibreChat v0.8.9 在 Day 1 直接配齐 4 家 API 上线并开始日常聊天；</li>
+<li>3 GB 原始 ChatGPT ZIP 原样丢进 Restic 加密异地冷备（0 行归档代码）；</li>
+<li>写一个 ~300 行容错导入脚本把历史对话、archived、附件迁入数据库，导入前 mongodump 兜底（0 行复杂回滚状态机）；</li>
+<li>用自托管 Mem0 MCP（或 ~400 行极简 SQLite + OpenAI/DeepSeek 兼容 Embedding MCP）提供带标签的长期记忆；</li>
+<li>彻底接受“历史对话正文和旧工具记录是既成历史”的常规产品语义。</li>
+</ol>
+<p>以及对应的架构图（至少这次我能看到项目全貌了，第一次我连系统怎么落地都没个影儿）：</p>
+<p><img src="/images/bye_chatgpt/architecture.png" alt="迁移方案架构图"></p>
+<p>代码量没有什么问题，我也没发现什么槽点。唯一不放心的一点仍然是 Gemini 阴魂不散的幻觉与略带谄媚的语言，但 Codex 应该可以很好的平衡它。于是我便让 Gemini 再次开干，循环从 Antigravity -&gt; ChatGPT -&gt; Codex -&gt; ChatGPT -&gt; Antigravity 变成了 Antigravity -&gt; Codex -&gt; Antigravity。</p>
+<h2 id="系统上线与测试">系统上线与测试</h2>
+<p>从这个子标题可以看出，这次总算是选择了正确的方向。当然，过程还是遇到了许多变数，挑五个最重要的讲：</p>
+<ul>
+<li>我的用户数据有 3.9 GB、1227 条历史会话、92606 个 prompt 以及 308705 条消息（因为模型思考可能产生多条消息）。实际迁移过程中遇到了导出格式变化、附件匹配、磁盘容量不足、向量索引内存不足，以及 Meilisearch 同步在 37.8% 处中断等问题。我不得不将服务器磁盘空间从 50 GB 提升至 60 GB，导致我每个月的服务器开销增长了 20%。</li>
+<li>OpenMemory MCP 上游已经 archived，而 Mem0 又没有面向 LibreChat 的现成官方集成方案。因此实际上又经历了一次架构调整，Mem0 被 kill，换成了 LibreChat 原生记忆 + 复用 Meilisearch 512 维 + 120 行只读 <code>history-mcp</code>。</li>
+<li>四平台 API 接入遇到了问题，例如 OpenAI 请求失败、OpenAI 和 Gemini token 用量显示为零、DeepSeek 将工具调用当作普通文本输出等等，最后通过修改 LibreChat 配置、切换原生适配器解决。</li>
+<li>由于对话量实在过于庞大，即使通过 LLM 分析全部历史对话，重新构建记忆也有 493 条（约 25800 tokens）。而 LibreChat 原生记忆只有 4000 tokens 的容量。对此我选择了 ChatGPT 已有的 Saved Memories 作为第一层常驻 context，第二层历史会话与完整记忆归档则作为按需语义检索。同时将容量从 4000 tokens 提升到 10000 tokens 以应对未来的记忆膨胀。</li>
+<li>由于某些对话的长度有数千条消息，直接不加选择载入前端会导致浏览器 OOM，这一点通过长会话分页加载得以解决，同时改善了桌面端和移动端的浏览体验。</li>
+</ul>
+<blockquote>
+<p>从某种程度上来说，真实用户数据的强度，比先前 GPT 造的模拟数据强多了，这是最荒谬的。</p>
+</blockquote>
+<p>导入步骤基本完成后，我便进行了先前跟 ChatGPT 约定好的记忆测试：简而言之就是 ChatGPT 根据我过去两年的历史从简单到困难选择了 9 个需要回忆才能作答的问题，难度从基本的事实确认，到分析我童年到 2026 年人生发展轨迹、转折与内在联系这种抽象话题。由我过去的 9万多条 prompt、搭建好的 <code>history-mcp</code> 工具以及原生的常驻 context 作为 source，DeepSeek v4.1 Flash 来执行。</p>
+<p>结果 DeepSeek 的结果出乎我的意料——9 个问题成功回答出来了 8 道！而且没回答出来的倒数第二题我自己也压根不记得了哈哈。这意味着我基本上实现了我最开始的目标——把过去两年的数据与记忆掌握在自己手中。</p>
+<h2 id="ChatGPT-与-LibreChat-各自的优劣">ChatGPT 与 LibreChat 各自的优劣</h2>
+<p>当然，作为成熟的商业平台，ChatGPT 曾经有一些重要的优势：</p>
+<ul>
+<li>首先最重要的就是输出的图文程度非常好，比如说要学一些比较抽象的概念，例如 GPU 编程这种需要频繁画图的领域，个人认为 GPT 已经有达到甚至超越教科书的水平（毕竟教材不能哪里不会点哪里）。</li>
+<li>另外一点就是 chat 模型结合自己的记忆之后还是非常 human-like 的。当然最近 OpenAI 的那个 chat 和 work 整合的政策感觉就像搬起石头砸自己的脚，聊着聊着不知道什么时候突然就切成了 work，然后之前的气氛就全没了。</li>
+<li>第三点就是曾经的 scheduled 非常好用，我之前也用它来播报每日新闻、股市和天气，但从 11 月开始这个功能就开始变得 unreliable，个人猜测即使我选了 6.2 Sol High，即使我的额度足够，scheduled 也是用它那个垃圾 Luna 模型执行的，现在每次只能返回不到一半的新闻条目。</li>
+<li>最后一点就是近乎白嫖的 chat 额度。</li>
+</ul>
+<p>到了现在，这四条优势已经只剩下 1.5 条了。</p>
+<p>而 LibreChat 这边，首先最重要优势的就是 data control；其次就是我自己写的 systemd 作为 scheduled 替代，比现阶段的 ChatGPT 要 reliable 得多；第三点就是用 DeepSeek 成本十分便宜，用来平替我那两年的 Plus 号可能一半成本都不到。缺点也很明显，一是不能像之前那样一个 prompt scheduled 就能搞定，二是 DeepSeek 的输出人机味很重，<strong>我也不知道自己能不能忍下去</strong>。</p>
+<p>最后回到这个博客的文件名 <code>bye_chatgpt.md</code>，希望在我的 ChatGPT 学生订阅 2027-1-28 到期后，那时的国产模型能进步到，真的让这个文件名能成为现实吧。</p>
+
+</div>
+
+
+  </main>
+
+  
+  <button id="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" hidden>
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>
+    </svg>
+  </button>
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeRoot = document.documentElement;
+    const syncThemeToggle = () => themeToggle.setAttribute('aria-pressed', String(themeRoot.dataset.theme === 'dark'));
+    themeToggle.addEventListener('click', () => {
+      themeRoot.dataset.theme = themeRoot.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('blog-theme', themeRoot.dataset.theme); } catch {}
+      syncThemeToggle();
+    });
+    syncThemeToggle();
+    themeToggle.hidden = false;
+  </script>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.hljs) {
+      document.querySelectorAll('pre code').forEach(code => {
+        const classes = `${code.className} ${code.parentElement.className}`;
+        const language = classes.match(/\blang(?:uage)?-([\w-]+)\b/i)?.[1];
+        const supported = language
+          ? hljs.getLanguage(language)
+          : classes.split(/\s+/).some(name => hljs.getLanguage(name));
+        if (supported) hljs.highlightElement(code);
+      });
+    }
+
+    var a = document.getElementById('mirror-switch');
+    if (!a) return;
+
+    var mainHost = 'blog.junyu33.me';
+    var cnHost = 'blog-cn.junyu33.me';
+    var path = window.location.pathname + window.location.search + window.location.hash;
+    var lang = a.getAttribute('data-lang') || 'zh';
+
+    if (window.location.hostname === cnHost) {
+      a.href = 'https://' + mainHost + path;
+      a.textContent = lang === 'en' ? 'Main Site' : '主站';
+    } else {
+      a.href = 'https://' + cnHost + path;
+      a.textContent = lang === 'en' ? 'CN Mirror' : '国内镜像';
+    }
+  });
+  </script>
+</body>
+</html>

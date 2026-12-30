@@ -3,7 +3,7 @@
   <title>My Blog (en)</title>
   <link href="https://blog.junyu33.me/en/atom.xml" rel="self"/>
   <link href="https://blog.junyu33.me/"/>
-  <updated>2026-12-04T06:30:00.000Z</updated>
+  <updated>2026-12-30T09:30:00.000Z</updated>
   <id>https://blog.junyu33.me/</id>
   <entry>
     <title>(sticky) meta information</title>
@@ -11,6 +11,14 @@
     <id>https://blog.junyu33.me/en/2038/01/19/meta/</id>
     <updated>2026-12-08T14:12:03.000Z</updated>
     <summary type="html"><![CDATA[<p>Lists some meta information related to the blog itself for easy reference.</p>]]></summary>
+  </entry>
+  <entry>
+    <title>Migrating my ChatGPT data</title>
+    <link href="https://blog.junyu33.me/en/2026/12/30/bye_chatgpt/"/>
+    <id>https://blog.junyu33.me/en/2026/12/30/bye_chatgpt/</id>
+    <updated>2026-12-30T09:30:00.000Z</updated>
+    <summary type="html"><![CDATA[<p>As 2026 draws to a close, I thought the year's rapid advances in LLMs would consign my blog's <code>develop</code> category to the dustbin of history, right next to <code>OI</code>.</p>
+<p>As it turns out, the thing that got me writing in that category again was an LLM.</p>]]></summary>
   </entry>
   <entry>
     <title>What is the radius of the smallest ball that can contain three unit cubes?</title>
@@ -249,14 +257,5 @@ uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdca
     <id>https://blog.junyu33.me/en/2025/08/10/cayley/</id>
     <updated>2025-08-10T03:30:00.000Z</updated>
     <summary type="html"><![CDATA[<p>This article introduces the proof of the associativity law for elliptic curve point addition, as well as the stronger 9-point theorem. Additionally, it covers three corollaries of this theorem: Pascal's theorem, Pappus' theorem, and the polar principle of pole and polar for conic sections.</p>]]></summary>
-  </entry>
-  <entry>
-    <title>Obtaining the super administrator password for the HG6143D1 router</title>
-    <link href="https://blog.junyu33.me/en/2025/07/28/router/"/>
-    <id>https://blog.junyu33.me/en/2025/07/28/router/</id>
-    <updated>2025-07-28T02:30:00.000Z</updated>
-    <summary type="html"><![CDATA[<p>Because my under-18-year-old nephew was playing TikTok videos out loud too noisily and was addicted to online games, I decided to take some measures within my capabilities.</p>
-<p>For example, I attempted to edit the firewall settings of the telecom router to block access to the domain names associated with the games.</p>
-<p>I'll document the exploration process here, with the correct solution provided in the last section.</p>]]></summary>
   </entry>
 </feed>

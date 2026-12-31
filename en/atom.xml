@@ -3,7 +3,7 @@
   <title>My Blog (en)</title>
   <link href="https://blog.junyu33.me/en/atom.xml" rel="self"/>
   <link href="https://blog.junyu33.me/"/>
-  <updated>2026-12-30T09:30:00.000Z</updated>
+  <updated>2026-12-31T09:00:00.000Z</updated>
   <id>https://blog.junyu33.me/</id>
   <entry>
     <title>(sticky) meta information</title>
@@ -11,6 +11,16 @@
     <id>https://blog.junyu33.me/en/2038/01/19/meta/</id>
     <updated>2026-12-08T14:12:03.000Z</updated>
     <summary type="html"><![CDATA[<p>Lists some meta information related to the blog itself for easy reference.</p>]]></summary>
+  </entry>
+  <entry>
+    <title>Sixty-six — My 2026</title>
+    <link href="https://blog.junyu33.me/en/2026/12/31/bye2026/"/>
+    <id>https://blog.junyu33.me/en/2026/12/31/bye2026/</id>
+    <updated>2026-12-31T09:00:00.000Z</updated>
+    <summary type="html"><![CDATA[<p>I imagine just about every blogger will count AI among their keywords for 2026. I'm no exception.</p>
+<p>AI may have a huge impact on my life now and in the years to come, for better and for worse. But some things still won't change. For example—</p>
+<p>I still managed to finish reading <em>The Myth of Sisyphus</em> before the year was out!</p>
+<img src='https://img.junyu33.me/blog/bye2026/bye2026.png' alt='2026 word cloud'>]]></summary>
   </entry>
   <entry>
     <title>Migrating my ChatGPT data</title>
@@ -250,12 +260,5 @@ uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdca
     <updated>2025-11-29T14:00:00.000Z</updated>
     <summary type="html"><![CDATA[<p>After getting a new phone again, and after a week of persistent effort, I finally managed to flash Lineage onto my previously unlocked bootloader phone (STF-AL10).</p>
 <p>Here's a description of the complete flashing process.</p>]]></summary>
-  </entry>
-  <entry>
-    <title>Why does elliptic curve point addition satisfy the associative law?</title>
-    <link href="https://blog.junyu33.me/en/2025/08/10/cayley/"/>
-    <id>https://blog.junyu33.me/en/2025/08/10/cayley/</id>
-    <updated>2025-08-10T03:30:00.000Z</updated>
-    <summary type="html"><![CDATA[<p>This article introduces the proof of the associativity law for elliptic curve point addition, as well as the stronger 9-point theorem. Additionally, it covers three corollaries of this theorem: Pascal's theorem, Pappus' theorem, and the polar principle of pole and polar for conic sections.</p>]]></summary>
   </entry>
 </feed>

@@ -3,7 +3,7 @@
   <title>My Blog (zh)</title>
   <link href="https://blog.junyu33.me/atom.xml" rel="self"/>
   <link href="https://blog.junyu33.me/"/>
-  <updated>2026-12-30T09:30:00.000Z</updated>
+  <updated>2026-12-31T09:00:00.000Z</updated>
   <id>https://blog.junyu33.me/</id>
   <entry>
     <title>（置顶）博客元信息一览</title>
@@ -11,6 +11,16 @@
     <id>https://blog.junyu33.me/zh/2038/01/19/meta/</id>
     <updated>2026-12-08T14:12:03.000Z</updated>
     <summary type="html"><![CDATA[<p>列出一些与博客本身相关的元信息，以便于查阅。</p>]]></summary>
+  </entry>
+  <entry>
+    <title>六六——我的 2026</title>
+    <link href="https://blog.junyu33.me/zh/2026/12/31/bye2026/"/>
+    <id>https://blog.junyu33.me/zh/2026/12/31/bye2026/</id>
+    <updated>2026-12-31T09:00:00.000Z</updated>
+    <summary type="html"><![CDATA[<p>2026 这一年的话，估计无论是哪一位博主都会把 AI 作为今年的一个重要关键词吧。我当然也不例外。</p>
+<p>但我认为，虽然 AI 可能会大大冲击我现在乃至将来的生活（这种冲击有好也有坏），但有些东西仍然不会改变，比如说——</p>
+<p>我依旧在今年之内读完了《西西弗神话》！</p>
+<img src='https://img.junyu33.me/blog/bye2026/bye2026.png' alt='2026 年度词云'>]]></summary>
   </entry>
   <entry>
     <title>ChatGPT 数据迁移记</title>
@@ -231,24 +241,5 @@ uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdca
     <id>https://blog.junyu33.me/zh/2026/03/28/termux/</id>
     <updated>2026-03-28T04:30:00.000Z</updated>
     <summary type="html"><![CDATA[<p>自从去年 12 月飞速入门 vibe coding 之后，我想尝试在任何能装 VSCode 的机器中，都装上 Codex 插件。于是我的下一步目标是——那台废弃的 Android 手机。理论上 Android（在 Google <a href="https://keepandroidopen.org">坏事还没做尽前</a>）是可以安装 Termux 的，后者又有<a href="https://github.com/MFDGaming/ubuntu-in-termux">脚本</a>来在里面套娃 Ubuntu。因此我的那台 Android 手机安装 Remote SSH 和 Codex 理论上是可行的。但实际上......</p>]]></summary>
-  </entry>
-  <entry>
-    <title>（转载）Keep Android Open</title>
-    <link href="https://blog.junyu33.me/zh/2026/03/23/keep_android_open/"/>
-    <id>https://blog.junyu33.me/zh/2026/03/23/keep_android_open/</id>
-    <updated>2026-03-23T06:00:00.000Z</updated>
-    <summary type="html"><![CDATA[<blockquote>
-<p>原文地址：<a href="https://keepandroidopen.org/zh-CN/">https://keepandroidopen.org/zh-CN/</a></p>
-<p>版权: 公有领域。本网站使用 <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a></p>
-</blockquote>
-<p>2025年8月，Google <a href="https://developer.android.com/developer-verification?hl=zh-cn">宣布</a>从明年开始，未先向Google注册，将不再能为Android平台开发应用程序。
-包括但不限于：</p>
-<ul>
-<li>向 Google 支付费用</li>
-<li>同意 Google 的条款及其条件</li>
-<li>提供政府的身份证明</li>
-<li>上传开发者的私人签名密钥证明</li>
-<li>列出目前以及将来的应用标识符</li>
-</ul>]]></summary>
   </entry>
 </feed>
